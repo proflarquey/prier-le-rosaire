@@ -1,0 +1,11 @@
+// Configuration Cloudflare du Rosaire
+{
+  "name": "prier-le-rosaire",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-10-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true }
+}
