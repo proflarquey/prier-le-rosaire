@@ -1,0 +1,102 @@
+/* Textes de la messe du jour */
+.saint-readings { scroll-margin-top: .8rem; }
+.aelf-context { margin-top: .35rem; color: var(--gold); font-weight: 650; font-size: .95rem; }
+.aelf-context:first-letter { text-transform: uppercase; }
+.aelf-masses { margin: .75rem 0 0; }
+.aelf-texts { margin-top: .5rem; }
+#aelf-readings { padding-inline-start: 1.2rem; margin-block: .5rem; }
+#aelf-readings[hidden] { display: none; }
+.reading { margin: 0; padding: .7rem 0 .85rem; border-bottom: 1px solid var(--line); }
+.reading:last-child { border-bottom: 0; }
+.reading summary {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .7rem; padding: .2rem 0;
+  color: var(--ink); list-style-position: outside;
+}
+.reading summary:hover { text-decoration: none; }
+.reading-label { font: 700 1.38rem/1.1 var(--serif); letter-spacing: -.01em; }
+.reading-evangile .reading-label { color: var(--wine); }
+.reading-ref { color: var(--muted); font-size: .9rem; font-weight: 650; }
+.reading-intro { margin-top: .45rem; color: var(--muted); font-style: italic; font-size: .95rem; }
+.reading-title { margin-top: .3rem; color: var(--ink); font: 600 1.15rem/1.3 var(--serif); }
+.reading-refrain, .reading-verse {
+  margin-top: .6rem; padding: .45rem .7rem; border-left: 2px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 8%, transparent); border-radius: 0 3px 3px 0;
+  font: calc(1rem * var(--reading-scale, 1))/1.5 var(--reading); color: var(--ink);
+}
+.reading-verse small { display: block; margin-top: .2rem; color: var(--muted); font: .85rem var(--sans); }
+.reading-text {
+  margin-top: .65rem; color: var(--ink); max-width: 42rem;
+  font: calc(1.04rem * var(--reading-scale, 1))/1.62 var(--reading);
+}
+.reading-text p + p, .reading-refrain p + p, .reading-verse p + p { margin-top: .7rem; }
+.aelf-credit { margin-top: .7rem; color: var(--muted); font-size: .875rem; }
+.aelf-credit a { margin-left: .3rem; }
+#aelf-day { display: inline-block; margin-top: .4rem; }
+.saint-meditation { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.saint-meditation h3 { font: 700 1.32rem/1.08 var(--serif); }
+.saint-meditation p { margin: .35rem 0; }
+.calendar-shortcuts { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin-top: .22rem; }
+
+/* Taille du texte de lecture : réglée par le bouton « Aa » */
+.prayer-text { font-size: calc(1.04rem * var(--reading-scale, 1)); }
+.saint-prayer p { font-size: calc(1.06rem * var(--reading-scale, 1)); }
+#saint-bio, .mystery-box p, .library-body .meditation, .angelus-text {
+  font-size: calc(1rem * var(--reading-scale, 1));
+}
+.text-size-button {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  min-height: 2.75rem; min-width: 44px; padding: .3rem .5rem;
+  border: 1px solid var(--line-strong); border-radius: 4px; background: var(--paper);
+  color: var(--ink); font: 700 1rem/1 var(--serif);
+}
+.text-size-button small { font-size: .72em; }
+.text-size-button span { font-size: 1.22em; }
+.text-size-button:hover { border-color: var(--gold); color: var(--wine); }
+.text-size-button[data-size="1"] span, .text-size-button[data-size="2"] span { color: var(--wine); }
+
+@media (max-width: 690px) {
+  .reading-label { font-size: 1.28rem; }
+  .text-size-button { min-width: 40px; padding-inline: .35rem; }
+}
+
+/* Angélus */
+.angelus-banner {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: .8rem;
+  padding: .75rem 1rem; border: 1px solid var(--line-strong); border-left: 3px solid var(--gold);
+  border-radius: 4px; background: var(--paper);
+}
+.angelus-banner[hidden] { display: none; }
+.angelus-banner p { flex: 1 1 14rem; color: var(--ink); font: 700 1.3rem/1.15 var(--serif); }
+.angelus-bell { flex: none; width: 1.7rem; height: 1.7rem; fill: var(--gold); }
+.angelus-actions { display: flex; align-items: center; gap: .5rem; }
+.angelus-dialog { width: min(34rem, calc(100% - 1.5rem)); max-height: calc(100dvh - 2rem); }
+.angelus-intro { color: var(--muted); font-size: .92rem; }
+.angelus-text { margin-top: .8rem; font-family: var(--reading); color: var(--ink); line-height: 1.55; }
+.angelus-text p { margin-top: .35rem; }
+.angelus-text b { color: var(--wine); font-family: var(--sans); font-size: .85em; }
+.angelus-text .angelus-response { padding-left: .9rem; }
+.angelus-text .angelus-ave { margin: .45rem 0 .6rem; padding-left: .7rem; border-left: 2px solid var(--line-strong); color: var(--text); font-style: italic; }
+.guide-subtitle { margin-top: 1.1rem; font: 700 1.32rem/1.1 var(--serif); }
+.guide-card .guide-subtitle + p { margin-top: .35rem; }
+@media (max-width: 690px) {
+  .angelus-banner { margin-top: .6rem; padding: .65rem .8rem; }
+  .angelus-banner p { font-size: 1.18rem; }
+  .angelus-actions { width: 100%; }
+  .angelus-actions .button { flex: 1; }
+}
+
+/* Passages bibliques lus dans l'appli (Crampon 1923) */
+.bible-passage { margin: 0; }
+.bible-passage summary { display: grid; gap: .05rem; padding: .15rem 0; color: var(--text); font-weight: 400; }
+.bible-passage summary b { color: var(--wine); font-weight: 650; }
+.bible-passage summary span { display: block; }
+.bible-passage[open] summary { margin-bottom: .35rem; }
+.passage-text {
+  padding: .5rem .7rem; border-left: 2px solid var(--line-strong); color: var(--ink);
+  font: calc(1rem * var(--reading-scale, 1))/1.6 var(--reading);
+}
+.passage-text sup { color: var(--gold); font: 700 .68em var(--sans); margin: 0 .18em 0 .1em; }
+.bible-credit { display: block; margin-top: .55rem; color: var(--muted); font-size: .82rem; }
+.bible-credit a { font-weight: 600; }
+html[data-theme=dark] .bible-passage summary { color: var(--text); }
+html[data-theme=dark] .bible-passage summary b { color: var(--wine); }

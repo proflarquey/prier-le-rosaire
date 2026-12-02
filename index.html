@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5eee2">
+  <meta name="description" content="Priez le rosaire catholique grain par grain, avec les vingt mystères et leurs références dans le Nouveau Testament.">
+  <title>Prier le Rosaire</title>
+  <link rel="preload" href="./cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./verriere.css">
+  <link rel="stylesheet" href="./ecran.css">
+  <link rel="stylesheet" href="./actualites.css">
+  <link rel="stylesheet" href="./messes.css">
+  <link rel="stylesheet" href="./lectures.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./rosaire-192.png">
+  <link rel="apple-touch-icon" href="./rosaire-192.png">
+  <script type="module" src="./ecran.js"></script>
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./swipe.js"></script>
+  <script type="module" src="./taille.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="topbar">
+    <div class="shell top-inner">
+      <a class="brand" href="#prier"><span class="brand-mark" aria-hidden="true"></span>Le Rosaire</a>
+      <nav aria-label="Navigation principale">
+        <a href="#prier" data-nav="prier" aria-current="page">Prier</a>
+        <a href="#mysteres" data-nav="mysteres"><span class="nav-full">Les 20 mystères</span><span class="nav-short">Mystères</span></a>
+        <a href="#calendrier" data-nav="calendrier">Calendrier</a>
+        <a href="#messes" data-nav="messes">Messes</a>
+        <a href="#actualites" data-nav="actualites">Actualités</a>
+        <a href="#guide" data-nav="guide">Guide</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-saint saint-shortcut" href="#saint">Saint du jour</a>
+        <div class="appearance">
+          <label class="sr-only" for="appearance">Apparence</label>
+          <select id="appearance" title="Apparence de l’application">
+            <option value="auto">Auto</option>
+            <option value="light">Clair</option>
+            <option value="dark">Sombre</option>
+          </select>
+        </div>
+        <button type="button" class="text-size-button" id="text-size" aria-label="Taille du texte" hidden><small>A</small><span>A</span></button>
+        <button type="button" class="display-button" id="display-button" aria-label="Plein écran" title="Plein écran" hidden>
+          <span class="display-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="display-button-label" aria-hidden="true">Plein écran</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="contenu">
+    <section id="view-prier" aria-labelledby="titre-prier">
+      <section class="cathedral" id="verriere" aria-label="Verrière du saint du jour">
+        <figure class="cathedral-art" aria-hidden="true">
+          <div class="cathedral-stone"></div>
+          <div class="saint-window" data-figure="motif">
+            <canvas width="160" height="220"></canvas>
+            <img id="saint-window-image" alt="" referrerpolicy="no-referrer">
+          </div>
+          <div class="cathedral-glow"></div>
+          <div class="cathedral-liturgy"></div>
+        </figure>
+        <div class="cathedral-note">
+          <p class="cathedral-caption" hidden>Saint du jour</p>
+          <a class="cathedral-saint" href="#saint">Saint du jour</a>
+          <p class="cathedral-season" hidden><span class="season-mark" aria-hidden="true"></span><span class="season-name"></span></p>
+        </div>
+      </section>
+      <aside class="angelus-banner" id="angelus-banner" aria-labelledby="angelus-banner-title" hidden>
+        <svg class="angelus-bell" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a1.2 1.2 0 0 1 1.2 1.2v.7a6.3 6.3 0 0 1 5.1 6.2v4.6l1.9 2.6H3.8l1.9-2.6v-4.6a6.3 6.3 0 0 1 5.1-6.2v-.7A1.2 1.2 0 0 1 12 2.5Zm-2.3 16.4h4.6a2.3 2.3 0 0 1-4.6 0Z"/></svg>
+        <p id="angelus-banner-title"></p>
+        <div class="angelus-actions">
+          <button type="button" class="button primary" id="angelus-open">Prier l’Angélus</button>
+          <button type="button" class="text-button" id="angelus-later">Plus tard</button>
+        </div>
+      </aside>
+      <div class="prayer-intro">
+        <div class="hero">
+          <p class="eyebrow hero-label" id="today-date"></p>
+          <h1 id="titre-prier" tabindex="-1">Prier le Rosaire</h1>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Choisir le parcours de prière">
+          <button type="button" class="mode" data-mode="jour" aria-pressed="true"><strong>Chapelet du jour</strong><small id="today-mode"></small></button>
+          <button type="button" class="mode" data-mode="complet" aria-pressed="false"><strong>Rosaire complet</strong><small>4 séries · 20 mystères</small></button>
+        </div>
+      </div>
+      <div class="prayer-layout">
+        <section class="rosary-panel" id="rosary-panel" aria-label="Chapelet interactif">
+          <div class="rosary-heading">
+            <div class="sr-only" id="series-heading"></div>
+            <span class="series-counter" id="series-counter"></span>
+          </div>
+          <div class="rosary-figure" id="rosary-figure">
+            <canvas width="840" height="800" aria-hidden="true"></canvas>
+            <div class="rosary-center" aria-hidden="true">
+              <span class="center-spacer" id="series-symbol"></span>
+              <span class="center-title" id="series-name"></span>
+              <span class="center-theme" id="series-theme"></span>
+            </div>
+            <div id="bead-layer" role="group" aria-label="Grains du chapelet"></div>
+          </div>
+          <div class="rosary-caption">
+            <span class="rosary-instruction"><span class="legend-bead" aria-hidden="true"></span>Touchez un grain pour lire sa prière</span>
+            <button type="button" class="rosary-read" id="read-current">Lire la prière</button>
+          </div>
+        </section>
+        <section class="prayer-panel" aria-label="Prière en cours">
+          <div class="progress-block">
+            <button type="button" class="text-button show-rosary" id="show-rosary">Voir le chapelet</button>
+            <div class="progress-heading"><span id="step-section"></span><span id="step-counter"></span></div>
+            <progress id="progress" value="0" max="1" aria-label="Progression de la prière"></progress>
+          </div>
+          <div class="prayer-content" id="prayer-content"></div>
+          <p class="sr-only" id="announce" role="status" aria-atomic="true"></p>
+          <div class="controls">
+            <button type="button" class="button back" id="previous">Précédent</button>
+            <button type="button" class="button primary" id="next">Grain suivant</button>
+          </div>
+        </section>
+      </div>
+      <section class="overview" aria-labelledby="overview-title">
+        <div class="overview-head">
+          <h2 id="overview-title">Les mystères de ce chapelet</h2>
+          <button type="button" class="text-button" id="restart">Reprendre au début</button>
+        </div>
+        <div id="series-jumps" class="series-jumps" role="group" aria-label="Accéder à une série"></div>
+        <ol class="decade-jumps" id="decade-jumps"></ol>
+      </section>
+    </section>
+    <section id="view-mysteres" aria-labelledby="titre-mysteres" hidden>
+      <div class="hero sub-hero">
+        <h1 id="titre-mysteres" tabindex="-1">Les 20 mystères</h1>
+        <p class="hero-intro">Explorez les quatre séries et ouvrez les passages du Nouveau Testament qui accompagnent chaque mystère.</p>
+      </div>
+      <div class="library-filter" id="library-filter" role="group" aria-label="Filtrer par série"></div>
+      <div class="series-library" id="series-library"></div>
+    </section>
+    <section id="view-calendrier" aria-labelledby="titre-calendrier" hidden>
+      <div class="hero sub-hero calendar-hero">
+        <h1 id="titre-calendrier" tabindex="-1">Calendrier</h1>
+        <p class="hero-intro">Le saint du jour, les textes de la messe et trois dates à découvrir en 2033.</p>
+        <p class="calendar-shortcuts">
+          <a class="saint-shortcut" href="#lectures">Lire les textes de la messe du jour</a>
+          <a class="saint-shortcut" href="#2033">Voir les comptes à rebours de 2033</a>
+        </p>
+      </div>
+      <section class="paper saint-panel" aria-labelledby="saint-section">
+        <div class="saint-toolbar">
+          <h2 id="saint-section" tabindex="-1">Saint du jour</h2>
+          <div class="saint-date-picker">
+            <label for="saint-date">Date</label>
+            <input id="saint-date" type="date" min="0001-01-01" max="9999-12-31">
+            <button type="button" class="button back" id="saint-today">Aujourd’hui</button>
+          </div>
+        </div>
+        <p id="saint-status" role="status"></p>
+        <div class="saint-display" id="saint-display" hidden>
+          <div class="saint-history">
+            <p class="eyebrow" id="saint-date-label"></p>
+            <h3 id="saint-name"></h3>
+            <p class="saint-subtitle" id="saint-subtitle"></p>
+            <p id="saint-bio"></p>
+            <a class="source-link" id="saint-source" href="https://nominis.cef.fr/" target="_blank" rel="noopener noreferrer">Lire la notice sur Nominis</a>
+          </div>
+          <div class="saint-prayer">
+            <h3>Prière à méditer</h3>
+            <p id="saint-prayer"></p>
+            <small>Prière proposée pour cette fiche</small>
+          </div>
+        </div>
+        <p class="calendar-note">
+          Le saint proposé suit <a class="source-link" href="https://nominis.cef.fr/" target="_blank" rel="noopener noreferrer">Nominis, le calendrier des saints de l’Église catholique en France</a>.
+          Les grandes fêtes liturgiques du jour peuvent primer sur sa mémoire.
+        </p>
+      </section>
+      <section class="paper guide-card saint-readings" id="lectures" aria-labelledby="lectures-title">
+        <h2 id="lectures-title" tabindex="-1">Textes de la messe</h2>
+        <p class="aelf-context" id="aelf-context"></p>
+        <div class="aelf-masses library-filter" id="aelf-masses" role="group" aria-label="Choisir la messe" hidden></div>
+        <div class="aelf-texts" id="aelf-texts"></div>
+        <ul id="aelf-readings"></ul>
+        <p class="aelf-credit" id="aelf-credit" hidden>Textes liturgiques © AELF, Paris. <a class="source-link" id="aelf-credit-link" href="https://www.aelf.org/" target="_blank" rel="noopener noreferrer">Voir sur aelf.org</a></p>
+        <a class="source-link" id="aelf-day" href="https://www.aelf.org/" rel="noreferrer">Lire les textes sur l’AELF</a>
+        <div class="saint-meditation" id="saint-meditation" hidden>
+          <h3>Pour méditer avec le saint</h3>
+          <p id="saint-meditation-note"></p>
+          <details class="bible-passage" id="saint-meditation-passage" open>
+            <summary><b></b><span>Lire le passage</span></summary>
+            <div class="passage-body"></div>
+          </details>
+          <a class="source-link bible-credit" id="saint-meditation-link" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </section>
+      <section class="anniversaries" id="anniversaires" aria-labelledby="anniversaries-title">
+        <div class="anniversary-intro">
+          <p class="eyebrow hero-label">Bimillénaire de la Rédemption</p>
+          <h2 id="anniversaries-title" tabindex="-1">Trois dates en 2033</h2>
+          <p>Dans <cite>Spes non confundit</cite>, le pape François présente 2033 comme l’année du bimillénaire de la Rédemption. Le 3 avril de l’an 33 reste une hypothèse historique pour la date de la Crucifixion.</p>
+          <p class="anniversary-sources">
+            <a class="source-link" href="https://www.vatican.va/content/francesco/fr/bulls/documents/20240509_spes-non-confundit_bolla-giubileo2025.html" target="_blank" rel="noopener noreferrer">Saint-Siège, § 6</a>
+            <a class="source-link" href="https://www.nature.com/articles/306743a0" target="_blank" rel="noopener noreferrer">Étude historique, Nature</a>
+          </p>
+        </div>
+        <p class="countdown-note">Chaque compte à rebours s’arrête à minuit, au début de la date, heure de Paris. Les heures d’éclipse indiquent le maximum, en heure française.</p>
+        <div class="anniversary-grid" id="anniversary-grid"></div>
+        <p class="calendar-note">Les deux éclipses de Lune appartiennent à une série de quatre éclipses lunaires totales successives en 2032 et 2033. Les rapprochements avec les fêtes invitent à lire ensemble des calendriers astronomique et religieux.
+          <a class="source-link" href="https://eclipse.gsfc.nasa.gov/OH/OHtables/OH2014-Tab06.pdf" target="_blank" rel="noopener noreferrer">Catalogue NASA des tétrades</a></p>
+      </section>
+    </section>
+    <section id="view-messes" aria-labelledby="titre-messes" hidden>
+      <div class="hero sub-hero">
+        <h1 id="titre-messes" tabindex="-1">Messes et confessions</h1>
+        <p class="hero-intro">Cherche un horaire en France métropolitaine ou outre-mer, à partir de ta position ou d’une commune.</p>
+      </div>
+      <section class="paper mass-search" aria-labelledby="mass-search-title">
+        <h2 id="mass-search-title">Horaires à proximité</h2>
+        <form id="mass-search-form">
+          <div class="mass-input-group">
+            <label for="mass-place">Commune ou code postal</label>
+            <input id="mass-place" name="lieu" type="search" placeholder="Rennes, 97200, Papeete…" maxlength="95" required>
+          </div>
+          <button type="submit" class="button primary">Rechercher</button>
+          <button type="button" class="button back" id="mass-locate" aria-describedby="mass-location-note">Utiliser ma position</button>
+        </form>
+        <button type="button" class="text-button mass-last" id="mass-last" hidden></button>
+        <p id="mass-location-note">La localisation est facultative. Le lien vers MessesInfo utilise une position arrondie. Seule la dernière commune est gardée sur ce téléphone, pour la retrouver d’un geste.</p>
+        <p id="mass-status" role="status"></p>
+        <a class="source-link mass-resource-link" id="mass-open-site" href="https://prier-le-rosaire.reviloyenkarl.chatgpt.site/#messes" target="_blank" rel="noopener noreferrer" hidden>Ouvrir le Rosaire dans le navigateur</a>
+        <ul id="mass-choices" class="mass-choices" aria-label="Communes trouvées" hidden></ul>
+      </section>
+      <section class="paper mass-results" id="mass-results" aria-labelledby="mass-result-title" hidden>
+        <div class="mass-results-head">
+          <div>
+            <h2 id="mass-result-title">Horaires près de toi</h2>
+            <p id="mass-result-detail"></p>
+          </div>
+          <a id="mass-external" class="button primary" href="https://messes.info/" rel="noreferrer">Voir les horaires sur MessesInfo</a>
+        </div>
+        <section class="church-section" aria-labelledby="church-title">
+          <h3 id="church-title">Églises les plus proches</h3>
+          <p class="church-status" id="church-status" role="status"></p>
+          <ol class="church-list" id="church-list"></ol>
+          <p class="church-credit" id="church-credit" hidden>Lieux de culte : © contributeurs <a class="source-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>. Les horaires de messe font foi sur MessesInfo ou auprès de la paroisse.</p>
+        </section>
+        <p class="mass-credit">Si aucun horaire n’apparaît, essaie les onglets <strong>Messes de semaine</strong> ou <strong>Toutes</strong>, ou consulte la paroisse.</p>
+      </section>
+      <div class="mass-resources">
+        <section class="paper guide-card" aria-labelledby="mass-confessions-title">
+          <h2 id="mass-confessions-title">Se confesser</h2>
+          <p>Sur MessesInfo, consulte <strong>Autres célébrations</strong> et la fiche de l’église. Selon la paroisse, les créneaux apparaissent dans le calendrier ou dans les renseignements du lieu.</p>
+          <a class="source-link mass-resource-link" href="https://confessio.fr/" target="_blank" rel="noopener noreferrer">Consulter le répertoire Confessio</a>
+          <a class="source-link mass-resource-link" href="https://www.cathedrale-montpellier.fr/horaires-des-messes-et-des-confessions-en-semaine/" target="_blank" rel="noopener noreferrer">Montpellier · Confessions et permanences</a>
+        </section>
+        <section class="paper guide-card" aria-labelledby="mass-dioceses-title">
+          <h2 id="mass-dioceses-title">Contacts et horaires des diocèses</h2>
+          <p>La couverture de MessesInfo varie selon les paroisses. Pour les territoires moins renseignés, consulte aussi les horaires publiés localement.</p>
+          <details class="mass-diocese-list">
+            <summary>Horaires et contacts outre-mer</summary>
+            <ul>
+              <li><a class="source-link" href="https://www.catholique-guadeloupe.org/50-horaires-des-messes-en-guadeloupe.htm" target="_blank" rel="noopener noreferrer">Guadeloupe · Horaires du diocèse</a></li>
+              <li><a class="source-link" href="https://martinique.catholique.fr/845-horaires-des-messes-en-martinique.htm" target="_blank" rel="noopener noreferrer">Martinique · Horaires du diocèse</a></li>
+              <li><a class="source-link" href="https://eglise.catholique.fr/guide-eglise-catholique-france/structure/diocese-cayenne/" target="_blank" rel="noopener noreferrer">Guyane · Diocèse de Cayenne</a></li>
+              <li><a class="source-link" href="https://www.lacathedrale.re/" target="_blank" rel="noopener noreferrer">La Réunion · Horaires à la cathédrale de Saint-Denis</a></li>
+              <li><a class="source-link" href="https://catholiques17.fr/spm/horaires-hebdomadaires-messes-et-celebrations/" target="_blank" rel="noopener noreferrer">Saint-Pierre-et-Miquelon · Horaires paroissiaux</a></li>
+              <li><a class="source-link" href="https://www.cathedraledepapeete.com/pages/infos-pratiques/messes/horaires-des-messes.html" target="_blank" rel="noopener noreferrer">Polynésie française · Cathédrale de Papeete</a></li>
+              <li><a class="source-link" href="https://diocese.ddec.nc/horaires.htm" target="_blank" rel="noopener noreferrer">Nouvelle-Calédonie · Horaires de l’archidiocèse</a></li>
+            </ul>
+          </details>
+          <a class="source-link mass-resource-link" href="https://eglise.catholique.fr/guide-eglise-catholique-france/eveques-dioceses-france/liste-des-dioceses/" target="_blank" rel="noopener noreferrer">Annuaire CEF · Métropole et tous les diocèses d’outre-mer</a>
+        </section>
+      </div>
+    </section>
+    <section id="view-actualites" aria-labelledby="titre-actualites" hidden>
+      <div class="hero sub-hero">
+        <h1 id="titre-actualites" tabindex="-1">Actualités chrétiennes</h1>
+        <p class="hero-intro">Les dernières nouvelles de Vatican News et de l’Église catholique en France.</p>
+      </div>
+      <div class="paper news-tools">
+        <div>
+          <h2>Notifications</h2>
+          <p id="news-push-status" role="status">Une alerte par jour au maximum, lorsque le Rosaire est ouvert.</p>
+        </div>
+        <button type="button" class="button back" id="news-push" disabled>Activer les notifications</button>
+      </div>
+      <div class="news-controls">
+        <div class="library-filter news-filters" role="group" aria-label="Filtrer par source">
+          <button type="button" data-news-filter="all" aria-pressed="true">Tout</button>
+          <button type="button" data-news-filter="vatican" aria-pressed="false">Vatican News</button>
+          <button type="button" data-news-filter="france" aria-pressed="false">Église en France</button>
+        </div>
+        <button type="button" class="text-button" id="news-refresh">Actualiser</button>
+      </div>
+      <p class="news-status" id="news-status" role="status"></p>
+      <ul class="news-list" id="news-list"></ul>
+      <p class="news-sources">
+        <a class="source-link" href="https://www.vaticannews.va/fr.html" target="_blank" rel="noopener noreferrer">Vatican News</a>
+        <a class="source-link" href="https://eglise.catholique.fr/" target="_blank" rel="noopener noreferrer">Église catholique en France</a>
+      </p>
+    </section>
+    <section id="view-guide" aria-labelledby="titre-guide" hidden>
+      <div class="hero sub-hero">
+        <h1 id="titre-guide" tabindex="-1">Comment prier le chapelet ?</h1>
+        <p class="hero-intro">Un mystère est un événement ou une vérité de foi que l’on médite. Chaque dizaine du rosaire accompagne un mystère.</p>
+      </div>
+      <div class="guide-layout">
+        <section class="paper guide-card" aria-labelledby="guide-gestes">
+          <h2 id="guide-gestes">Du crucifix à la dernière dizaine</h2>
+          <ol class="guide-steps">
+            <li><div><h3>Commencez sur la croix</h3><p>Faites le signe de la croix et dites le Je crois en Dieu. Récitez ensuite un Notre Père sur le gros grain, un Je vous salue Marie sur chacun des trois petits grains, puis un Gloire au Père.</p></div></li>
+            <li><div><h3>Annoncez le mystère sur le gros grain</h3><p>À chaque nouvelle dizaine, prenez un moment pour lire le passage proposé ou méditer le mystère, puis récitez un Notre Père.</p></div></li>
+            <li><div><h3>Avancez sur les dix petits grains</h3><p>Récitez un Je vous salue Marie par grain en gardant le mystère à l’esprit. Terminez par un Gloire au Père. Vous pouvez ajouter l’invocation « Ô mon Jésus » après chaque dizaine.</p></div></li>
+            <li><div><h3>Concluez la prière</h3><p>Après les cinq dizaines du chapelet du jour, vous pouvez réciter le Salve Regina, puis faire le signe de la croix. Dans le parcours complet, poursuivez les quatre séries avant de conclure.</p></div></li>
+          </ol>
+          <p class="guide-note">Cette ouverture avec le Symbole des Apôtres suit un usage catholique courant. Le début et la conclusion du chapelet peuvent varier selon les lieux et les communautés.</p>
+          <a class="button primary" href="#prier">Ouvrir le chapelet</a>
+        </section>
+        <section class="paper guide-card" aria-labelledby="guide-calendrier">
+          <h2 id="guide-calendrier">Quel mystère aujourd’hui ?</h2>
+          <p>Le chapelet du jour propose cinq mystères selon la répartition hebdomadaire habituelle. Vous pouvez aussi choisir librement une série.</p>
+          <table class="week-table"><thead><tr><th scope="col">Jour</th><th scope="col">Série</th></tr></thead><tbody id="week-table"></tbody></table>
+          <h3 class="guide-subtitle">L’Angélus</h3>
+          <p>À 6 h, à midi et à 18 h, l’Angélus fait mémoire de l’Incarnation. Au temps pascal, on dit le Regina Caeli. Le Rosaire vous le propose à ces heures-là.</p>
+          <button type="button" class="button back" data-open-angelus>Prier l’Angélus maintenant</button>
+          <p class="guide-note">Le rosaire complet rassemble 20 dizaines. Votre place est mémorisée dans ce navigateur lorsque le stockage local est disponible.</p>
+        </section>
+      </div>
+      <section class="paper guide-card guide-sources" aria-labelledby="guide-sources-title">
+        <h2 id="guide-sources-title">Sources</h2>
+        <ul id="source-list"></ul>
+      </section>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><span>Le Rosaire</span><a href="#guide">Guide et sources</a></div></footer>
+  <dialog id="restart-dialog" aria-labelledby="restart-title">
+    <form method="dialog">
+      <h2 id="restart-title">Reprendre au début ?</h2>
+      <p>Vous reviendrez à la croix de ce parcours.</p>
+      <div class="dialog-actions">
+        <button class="button back" value="cancel" autofocus>Annuler</button>
+        <button class="button primary" value="restart">Reprendre</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="angelus-dialog" class="angelus-dialog" aria-labelledby="angelus-title">
+    <form method="dialog">
+      <h2 id="angelus-title" tabindex="-1" autofocus>L’Angélus</h2>
+      <p class="angelus-intro" id="angelus-intro"></p>
+      <div class="angelus-text" id="angelus-lines"></div>
+      <div class="dialog-actions">
+        <button class="button primary" value="close">Amen</button>
+      </div>
+    </form>
+  </dialog>
+  <noscript>Activez JavaScript dans votre navigateur pour utiliser le chapelet interactif.</noscript>
+</body>
+</html>

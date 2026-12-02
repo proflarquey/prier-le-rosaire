@@ -1,0 +1,47 @@
+.mass-search, .mass-results { padding: clamp(.85rem, 2.4vw, 1.4rem); }
+.mass-search h2, .mass-results h2 { font-size: clamp(1.7rem, 3.2vw, 2.35rem); line-height: 1.07; }
+.mass-search form { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .75rem; align-items: end; }
+.mass-input-group { flex: 1 1 15rem; min-width: 0; }
+.mass-input-group label { display: block; color: var(--muted); font-size: .88rem; font-weight: 650; margin-bottom: .24rem; }
+.mass-input-group input {
+  display: block; min-height: 2.85rem; width: 100%; padding: .48rem .7rem;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--line-strong); border-radius: 4px;
+}
+.mass-input-group input::placeholder { color: var(--muted); opacity: 1; }
+#mass-location-note, #mass-status, .mass-credit, .mass-results-head p { color: var(--muted); font-size: .9rem; }
+#mass-location-note { margin-top: .5rem; }
+#mass-status:not(:empty) { margin-top: .42rem; }
+.mass-choices { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: .55rem 0 0; }
+.mass-choices button { text-align: left; }
+.mass-results { margin-top: .9rem; }
+.mass-results-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.mass-results-head > div { flex: 1 1 18rem; min-width: 0; }
+.mass-results-head h2 { overflow-wrap: anywhere; }
+.mass-credit { margin-top: .52rem; }
+.mass-resources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: .9rem; }
+.mass-resource-link { display: block; width: fit-content; margin-top: .55rem; overflow-wrap: anywhere; }
+.mass-diocese-list ul { padding-inline-start: 1.2rem; }
+.mass-diocese-list li { margin-bottom: .38rem; }
+@media (max-width: 690px) {
+  .mass-resources { grid-template-columns: minmax(0, 1fr); }
+  .mass-search form .button { flex: 1 1 auto; min-width: 0; }
+  .mass-input-group { flex-basis: 100%; }
+}
+
+/* Églises proches (OpenStreetMap) */
+.church-section { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.church-section h3 { font: 700 1.45rem/1.1 var(--serif); }
+.church-status { margin-top: .25rem; color: var(--muted); font-size: .9rem; }
+.church-list { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .6rem; }
+.church { padding: .7rem .85rem; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 3px; background: color-mix(in srgb, var(--paper) 70%, var(--bg)); }
+.church-head { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+.church-head h4 { margin: 0; color: var(--ink); font: 700 1.22rem/1.15 var(--serif); overflow-wrap: anywhere; }
+.church-distance { flex: none; color: var(--wine); font-weight: 700; font-size: .9rem; }
+.church-address, .church-times { margin-top: .2rem; color: var(--muted); font-size: .9rem; }
+.church-times { color: var(--text); }
+.church-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; }
+.church-actions .button { min-height: 2.6rem; padding: .4rem .8rem; font-size: .9rem; }
+.church-credit { margin-top: .7rem; color: var(--muted); font-size: .85rem; }
+@media (max-width: 690px) {
+  .church-actions .button { flex: 1 1 auto; }
+}
