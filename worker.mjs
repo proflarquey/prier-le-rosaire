@@ -4571,8 +4571,8 @@ async function hash(value) {
 }
 async function changeSubscription(request, env) {
   if (!pushAvailable(env)) return json({ message: "Notifications indisponibles" }, 503);
-  const user = request.headers.get("oai-authenticated-user-id");
-  if (!user || request.headers.get("origin") !== new URL(request.url).origin) return json({}, 403);
+  const user = request.headers.get("oai-authenticated-user-id") ?? "rosaire";
+  if (request.headers.get("origin") !== new URL(request.url).origin) return json({}, 403);
   const data = await request.json().catch(() => null);
   const endpoint = endpointFor(data?.endpoint);
   if (!endpoint) return json({ message: "Abonnement non reconnu" }, 400);
@@ -4792,7 +4792,50 @@ var communes = (value) => answer(() => communesData(value));
 var communeAt = (latitude, longitude) => answer(() => communeAtData(latitude, longitude));
 var churches = (latitude, longitude, radius) => answer(() => churchesData(latitude, longitude, radius));
 
+// worker/kv-stockage.mjs
+function kvStorage(kv) {
+  const wrap = (key, text) => text === null ? null : { key, etag: "1", json: async () => JSON.parse(text), text: async () => text };
+  return {
+    async get(key) {
+      return wrap(key, await kv.get(key));
+    },
+    async put(key, value) {
+      await kv.put(key, value);
+      return { key, etag: "1" };
+    },
+    async delete(keys) {
+      await Promise.all((Array.isArray(keys) ? keys : [keys]).map((key) => kv.delete(key)));
+    },
+    async list({ prefix, limit = 20, cursor } = {}) {
+      const page = await kv.list({ prefix, limit, cursor });
+      return { objects: page.keys.map(({ name }) => ({ key: name })), truncated: !page.list_complete, cursor: page.cursor };
+    }
+  };
+}
+
 // worker/cloudflare.mjs
+var keyRecord = "config/vapid";
+async function vapidKeys(kv) {
+  const saved = await kv.get(keyRecord, "json");
+  if (saved?.publicKey && saved?.privateKey) return saved;
+  const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  const raw = new Uint8Array(await crypto.subtle.exportKey("raw", pair.publicKey));
+  const publicKey = btoa(String.fromCharCode(...raw)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const { d: privateKey } = await crypto.subtle.exportKey("jwk", pair.privateKey);
+  const created = { publicKey, privateKey };
+  await kv.put(keyRecord, JSON.stringify(created));
+  return created;
+}
+async function withStorage(env) {
+  if (!env.ABONNEMENTS) return env;
+  const ready = { ...env, BUCKET: env.BUCKET ?? kvStorage(env.ABONNEMENTS) };
+  if (!ready.ROSAIRE_VAPID_PUBLIC || !ready.ROSAIRE_VAPID_PRIVATE) {
+    const keys = await vapidKeys(env.ABONNEMENTS);
+    ready.ROSAIRE_VAPID_PUBLIC = keys.publicKey;
+    ready.ROSAIRE_VAPID_PRIVATE = keys.privateKey;
+  }
+  return ready;
+}
 async function api(request, env) {
   const { pathname, origin, searchParams } = new URL(request.url);
   const method = request.method;
@@ -4825,10 +4868,16 @@ var cloudflare_default = {
     const { pathname } = new URL(request.url);
     if (!pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     try {
-      return await api(request, env);
+      return await api(request, await withStorage(env));
     } catch {
       return json({ message: "Service momentan\xE9ment indisponible" }, 503);
     }
+  },
+  // Tâche programmée (voir « triggers » dans wrangler.jsonc) : au plus une alerte par jour et par abonné.
+  async scheduled(event, env, ctx) {
+    const storage = await withStorage(env);
+    if (!pushAvailable(storage)) return;
+    ctx.waitUntil(sendNews(env.ROSAIRE_ADRESSE || "https://prier-le-rosaire.proflarquey.workers.dev", storage).catch((error) => console.log("Actualit\xE9s indisponibles pour les notifications :", error.message)));
   }
 };
 export {

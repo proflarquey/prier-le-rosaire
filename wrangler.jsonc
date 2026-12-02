@@ -7,5 +7,16 @@
     "directory": "./",
     "binding": "ASSETS"
   },
+  // Stockage des abonnements aux notifications (Workers KV), créé automatiquement au déploiement
+  "kv_namespaces": [
+    { "binding": "ABONNEMENTS" }
+  ],
+  // Les clés des notifications sont créées par le serveur lui-même et gardées dans le stockage.
+  "vars": {
+    "ROSAIRE_ADRESSE": "https://prier-le-rosaire.proflarquey.workers.dev"
+  },
+  // Vérification des actualités à 8 h 17, 12 h 17 et 17 h 17 (heure de Paris en hiver) :
+  // chaque abonné reçoit au plus une alerte par jour.
+  "triggers": { "crons": ["17 7,11,16 * * *"] },
   "observability": { "enabled": true }
 }
