@@ -5,10 +5,10 @@
 const LIVRE = {
   titre: 'De poussière et de feu',
   auteur: 'Revilo Yenkarl',
-  accroche: 'La Bible racontée comme un grand roman : la Création, Abraham, Jacob, Joseph… des visages, des voix, des choix.',
+  accroche: 'La Bible racontée comme un grand roman, des origines du monde jusqu’à David. Avec un atlas et les lignées des personnages.',
   invitation: 'Si ces pages de prière vous ont accompagné, je vous invite à découvrir le roman que j’écris.',
-  bouton: 'Lire les premiers chapitres',
-  lien: 'https://reviloyenkarl.substack.com',
+  bouton: 'Découvrir le roman',
+  lien: 'https://revilo-yenkarl-romans.reviloyenkarl.chatgpt.site/le-roman/',
 };
 
 const style = document.createElement('style');
