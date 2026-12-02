@@ -362,6 +362,19 @@ function filterLibrary(filter) {
   });
 }
 
+// Sur téléphone, les onglets tiennent sur une ligne qui défile : on garde l'onglet actif en vue.
+function showActiveTab() {
+  const bar = document.querySelector('.top-inner nav');
+  const active = bar?.querySelector('[aria-current]');
+  if (!bar || !active || bar.scrollWidth <= bar.clientWidth) return;
+  const left = active.offsetLeft - bar.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2;
+  bar.scrollTo({ left: Math.max(0, left), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+const tabBar = document.querySelector('.top-inner nav');
+tabBar?.addEventListener('scroll', () => {
+  tabBar.classList.toggle('au-bout', tabBar.scrollLeft + tabBar.clientWidth >= tabBar.scrollWidth - 4);
+}, { passive: true });
+
 function route(focus = true) {
   const hash = location.hash.slice(1);
   if (hash === 'contenu') return;
@@ -372,6 +385,7 @@ function route(focus = true) {
     if (link.dataset.nav === view) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
+  showActiveTab();
   if (focus && hash !== '2033' && hash !== 'lectures') {
     window.scrollTo(0, 0);
     byId(`titre-${view}`).focus({ preventScroll: true });

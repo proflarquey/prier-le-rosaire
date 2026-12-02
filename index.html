@@ -20,6 +20,8 @@
   <script type="module" src="./app.js"></script>
   <script type="module" src="./swipe.js"></script>
   <script type="module" src="./taille.js"></script>
+  <script type="module" src="./hors-ligne.js"></script>
+  <script type="module" src="./auteur.js"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -214,7 +216,7 @@
     <section id="view-messes" aria-labelledby="titre-messes" hidden>
       <div class="hero sub-hero">
         <h1 id="titre-messes" tabindex="-1">Messes et confessions</h1>
-        <p class="hero-intro">Cherche un horaire en France métropolitaine ou outre-mer, à partir de ta position ou d’une commune.</p>
+        <p class="hero-intro">Cherchez un horaire en France métropolitaine ou outre-mer, à partir de votre position ou d’une commune.</p>
       </div>
       <section class="paper mass-search" aria-labelledby="mass-search-title">
         <h2 id="mass-search-title">Horaires à proximité</h2>
@@ -229,13 +231,13 @@
         <button type="button" class="text-button mass-last" id="mass-last" hidden></button>
         <p id="mass-location-note">La localisation est facultative. Le lien vers MessesInfo utilise une position arrondie. Seule la dernière commune est gardée sur ce téléphone, pour la retrouver d’un geste.</p>
         <p id="mass-status" role="status"></p>
-        <a class="source-link mass-resource-link" id="mass-open-site" href="https://proflarquey.github.io/prier-le-rosaire/#messes" target="_blank" rel="noopener noreferrer" hidden>Ouvrir le Rosaire en ligne pour utiliser la localisation</a>
+        <a class="source-link mass-resource-link" id="mass-open-site" href="https://prier-le-rosaire.proflarquey.workers.dev/#messes" target="_blank" rel="noopener noreferrer" hidden>Ouvrir le Rosaire en ligne pour utiliser la localisation</a>
         <ul id="mass-choices" class="mass-choices" aria-label="Communes trouvées" hidden></ul>
       </section>
       <section class="paper mass-results" id="mass-results" aria-labelledby="mass-result-title" hidden>
         <div class="mass-results-head">
           <div>
-            <h2 id="mass-result-title">Horaires près de toi</h2>
+            <h2 id="mass-result-title">Horaires près de vous</h2>
             <p id="mass-result-detail"></p>
           </div>
           <a id="mass-external" class="button primary" href="https://messes.info/" rel="noreferrer">Voir les horaires sur MessesInfo</a>
@@ -246,18 +248,18 @@
           <ol class="church-list" id="church-list"></ol>
           <p class="church-credit" id="church-credit" hidden>Lieux de culte : © contributeurs <a class="source-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>. Les horaires de messe font foi sur MessesInfo ou auprès de la paroisse.</p>
         </section>
-        <p class="mass-credit">Si aucun horaire n’apparaît, essaie les onglets <strong>Messes de semaine</strong> ou <strong>Toutes</strong>, ou consulte la paroisse.</p>
+        <p class="mass-credit">Si aucun horaire n’apparaît, essayez les onglets <strong>Messes de semaine</strong> ou <strong>Toutes</strong>, ou consultez la paroisse.</p>
       </section>
       <div class="mass-resources">
         <section class="paper guide-card" aria-labelledby="mass-confessions-title">
           <h2 id="mass-confessions-title">Se confesser</h2>
-          <p>Sur MessesInfo, consulte <strong>Autres célébrations</strong> et la fiche de l’église. Selon la paroisse, les créneaux apparaissent dans le calendrier ou dans les renseignements du lieu.</p>
+          <p>Sur MessesInfo, consultez <strong>Autres célébrations</strong> et la fiche de l’église. Selon la paroisse, les créneaux apparaissent dans le calendrier ou dans les renseignements du lieu.</p>
           <a class="source-link mass-resource-link" href="https://confessio.fr/" target="_blank" rel="noopener noreferrer">Consulter le répertoire Confessio</a>
           <a class="source-link mass-resource-link" href="https://www.cathedrale-montpellier.fr/horaires-des-messes-et-des-confessions-en-semaine/" target="_blank" rel="noopener noreferrer">Montpellier · Confessions et permanences</a>
         </section>
         <section class="paper guide-card" aria-labelledby="mass-dioceses-title">
           <h2 id="mass-dioceses-title">Contacts et horaires des diocèses</h2>
-          <p>La couverture de MessesInfo varie selon les paroisses. Pour les territoires moins renseignés, consulte aussi les horaires publiés localement.</p>
+          <p>La couverture de MessesInfo varie selon les paroisses. Pour les territoires moins renseignés, consultez aussi les horaires publiés localement.</p>
           <details class="mass-diocese-list">
             <summary>Horaires et contacts outre-mer</summary>
             <ul>

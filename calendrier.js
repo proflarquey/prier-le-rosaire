@@ -64,7 +64,7 @@ async function selectDate(date, follow = false) {
     else saintMessage('Nominis ne propose pas de saint principal pour cette date.', date);
   } catch {
     if (activeRequest === request && !fallback) {
-      saintMessage('La fiche n’a pas pu être chargée. Réessaie avec la date sélectionnée ou consulte le calendrier de Nominis.', date);
+      saintMessage('La fiche n’a pas pu être chargée. Réessayez avec la date sélectionnée ou consultez le calendrier de Nominis.', date);
       const retry = Object.assign(document.createElement('button'), {
         type: 'button', className: 'button back', textContent: 'Réessayer',
       });

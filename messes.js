@@ -168,14 +168,14 @@ function choosePlace(location) {
 function manualFallback(query) {
   const url = `${base}/horaires/${encodeURIComponent(query)}`;
   showResults(url, `Chercher « ${query} »`,
-    'Commune non confirmée. Tu peux lancer cette recherche dans MessesInfo ou essayer un autre nom ou code postal.');
+    'Commune non confirmée. Vous pouvez lancer cette recherche dans MessesInfo ou essayer un autre nom ou code postal.');
 }
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const query = place.value.trim().replace(/\s+/g, ' ');
   if (!query) {
-    startSearch('Saisis une commune ou un code postal.');
+    startSearch('Saisissez une commune ou un code postal.');
     return;
   }
   const number = startSearch('Recherche de la commune…');
@@ -205,7 +205,7 @@ form.addEventListener('submit', async event => {
       row.append(button);
       choices.append(row);
     }
-    status.textContent = 'Choisis la commune qui correspond.';
+    status.textContent = 'Choisissez la commune qui correspond.';
     choices.hidden = false;
     choices.querySelector('button').focus();
   } catch {
@@ -218,12 +218,12 @@ form.addEventListener('submit', async event => {
 
 function locationUnavailable(message, embedded) {
   locate.disabled = false;
-  status.textContent = message + ' Tu peux rechercher par commune ou code postal.';
+  status.textContent = message + ' Vous pouvez rechercher par commune ou code postal.';
   byId('mass-open-site').hidden = !embedded;
 }
 
 locate.addEventListener('click', () => {
-  const number = startSearch('Recherche de ta position…');
+  const number = startSearch('Recherche de votre position…');
   const policy = document.permissionsPolicy ?? document.featurePolicy;
   const embedded = window.top !== window.self;
   const localFile = !/^https?:$/.test(location.protocol);
@@ -237,7 +237,7 @@ locate.addEventListener('click', () => {
   navigator.geolocation.getCurrentPosition(({ coords }) => {
     if (number !== requestNumber) return;
     locate.disabled = false;
-    nearby(coords.latitude, coords.longitude, 'Horaires autour de toi');
+    nearby(coords.latitude, coords.longitude, 'Horaires autour de vous');
     // On nomme la commune pour que l'utilisateur vérifie que la position est juste.
     getCommuneAt(coords.latitude, coords.longitude)
       .then(data => {
@@ -245,7 +245,7 @@ locate.addEventListener('click', () => {
         const place = { ...data.place, latitude: coords.latitude, longitude: coords.longitude };
         remember(place);
         byId('mass-result-title').textContent = `Autour de ${place.name}${place.postcode ? ` (${place.postcode})` : ''}`;
-        const precision = coords.accuracy > 2000 ? ' Position approximative : vérifie la commune ou saisis-la.' : '';
+        const precision = coords.accuracy > 2000 ? ' Position approximative : vérifiez la commune ou saisissez-la.' : '';
         byId('mass-result-detail').textContent = `Position détectée près de ${place.name}.${precision}`;
       })
       .catch(() => {
@@ -254,8 +254,8 @@ locate.addEventListener('click', () => {
   }, error => {
     if (number !== requestNumber) return;
     const message = error.code === 1
-      ? 'La localisation est bloquée. Tu peux l’autoriser dans les réglages de ton navigateur.'
-      : 'Ton appareil n’a pas pu déterminer sa position.';
+      ? 'La localisation est bloquée. Vous pouvez l’autoriser dans les réglages de votre navigateur.'
+      : 'Votre appareil n’a pas pu déterminer sa position.';
     locationUnavailable(message, embedded);
   }, { enableHighAccuracy: false, timeout: 9000, maximumAge: 120_000 });
 });

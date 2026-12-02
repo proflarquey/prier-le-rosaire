@@ -219,3 +219,16 @@ html.theme-fondu, html.theme-fondu *, html.theme-fondu *::before, html.theme-fon
   .cathedral::before, .cathedral-stone, .saint-window, .cathedral-glow, .cathedral-liturgy { transition: none; }
   html.theme-fondu, html.theme-fondu *, html.theme-fondu *::before, html.theme-fondu *::after { transition: none !important; }
 }
+
+/* Onglets sur une seule ligne qui défile au doigt (téléphone) */
+@media (max-width: 690px) {
+  .top-inner nav {
+    flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 0 1.15rem;
+    padding-inline: .1rem 1.4rem; scrollbar-width: none; overscroll-behavior-x: contain;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 1.8rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 1.8rem), transparent);
+  }
+  .top-inner nav.au-bout { -webkit-mask-image: none; mask-image: none; }
+  .top-inner nav::-webkit-scrollbar { display: none; }
+  .top-inner nav a { flex: none; white-space: nowrap; overflow-wrap: normal; }
+}

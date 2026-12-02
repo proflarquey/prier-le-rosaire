@@ -12,7 +12,7 @@ const BORD = 24;        // on laisse les bords libres pour le geste « retour »
 // un vrai balayage horizontal change d'onglet)
 const ZONES_EXCLUES = [
   'input', 'textarea', 'select', 'dialog', '[contenteditable]',
-  '.decade-jumps', '.series-jumps', '.library-filter', '.news-filters',
+  '.top-inner nav', '.decade-jumps', '.series-jumps', '.library-filter', '.news-filters',
   '[data-no-swipe]'            // à ajouter sur tout élément à protéger
 ].join(',');
 

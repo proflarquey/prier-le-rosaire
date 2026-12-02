@@ -51,7 +51,7 @@ async function loadArticles() {
     if (data.stale) status.textContent = 'Derniers articles disponibles. La mise à jour est momentanément interrompue.';
     renderArticles();
   } catch {
-    status.textContent = 'Les flux sont momentanément indisponibles. Tu peux consulter les sources ci-dessous.';
+    status.textContent = 'Les flux sont momentanément indisponibles. Vous pouvez consulter les sources ci-dessous.';
   } finally {
     byId('news-refresh').disabled = false;
     loading = false;
@@ -95,7 +95,7 @@ function markNotificationsActive() {
 async function preparePush() {
   if (configuring || registration) return;
   if (!('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window) || window.top !== window.self) {
-    pushStatus.textContent = 'Pour les notifications, ouvre le Rosaire directement dans un navigateur compatible.';
+    pushStatus.textContent = 'Pour les notifications, ouvrez le Rosaire directement dans un navigateur compatible.';
     return;
   }
   configuring = true;
@@ -143,7 +143,7 @@ push.addEventListener('click', async () => {
     }
     const permission = await Notification.requestPermission();
     if (permission !== 'granted') {
-      pushStatus.textContent = 'Autorise les notifications dans ton navigateur pour les recevoir sur cet appareil.';
+      pushStatus.textContent = 'Autorisez les notifications dans votre navigateur pour les recevoir sur cet appareil.';
       return;
     }
     const key = Uint8Array.from(atob(publicKey.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -157,7 +157,7 @@ push.addEventListener('click', async () => {
     }
     markNotificationsActive();
   } catch {
-    pushStatus.textContent = 'Impossible de modifier l’abonnement. Réessaie depuis ton navigateur.';
+    pushStatus.textContent = 'Impossible de modifier l’abonnement. Réessayez depuis votre navigateur.';
   } finally {
     push.disabled = false;
   }
