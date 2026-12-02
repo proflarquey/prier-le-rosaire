@@ -13,7 +13,7 @@
   ],
   // Les clés des notifications sont créées par le serveur lui-même et gardées dans le stockage.
   "vars": {
-    "ROSAIRE_ADRESSE": "https://prier-le-rosaire.proflarquey.workers.dev"
+    "ROSAIRE_ADRESSE": "https://prier-le-rosaire.chapelet.workers.dev"
   },
   // Vérification des actualités à 8 h 17, 12 h 17 et 17 h 17 (heure de Paris en hiver) :
   // chaque abonné reçoit au plus une alerte par jour.

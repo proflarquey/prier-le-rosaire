@@ -4877,7 +4877,7 @@ var cloudflare_default = {
   async scheduled(event, env, ctx) {
     const storage = await withStorage(env);
     if (!pushAvailable(storage)) return;
-    ctx.waitUntil(sendNews(env.ROSAIRE_ADRESSE || "https://prier-le-rosaire.proflarquey.workers.dev", storage).catch((error) => console.log("Actualit\xE9s indisponibles pour les notifications :", error.message)));
+    ctx.waitUntil(sendNews(env.ROSAIRE_ADRESSE || "https://prier-le-rosaire.chapelet.workers.dev", storage).catch((error) => console.log("Actualit\xE9s indisponibles pour les notifications :", error.message)));
   }
 };
 export {
