@@ -47,9 +47,9 @@ const portrait = (id, path, name, subtitle, bio, prayer) => ({
 });
 
 export const portraits = {
-  '12-02': portrait(208, 'saints/208/Sainte-Bibiane', 'Sainte Bibiane', 'Martyre à Rome au IVᵉ siècle',
-    'Sainte Bibiane, aussi appelée Viviane, est honorée comme martyre à Rome. Selon la tradition, elle est restée fidèle à sa foi pendant les persécutions du IVᵉ siècle. Une basilique de Rome, sur l’Esquilin, porte son nom.',
-    'Seigneur, par l’intercession de sainte Bibiane, donne-nous le courage de demeurer fidèles dans l’épreuve. Soutiens celles et ceux qui subissent des pressions ou des violences à cause de leur foi. Amen.'),
+  '12-02': portrait(208, 'saints/208/Sainte-Bibiane', 'Sainte Viviane', 'Aussi appelée Bibiane · Martyre à Rome au IVᵉ siècle',
+    'Sainte Viviane, appelée Bibiane dans la tradition romaine, est honorée comme martyre à Rome. Selon la tradition, elle est restée fidèle à sa foi pendant les persécutions du IVᵉ siècle. Une basilique de Rome, sur l’Esquilin, porte son nom.',
+    'Seigneur, par l’intercession de sainte Viviane, donne-nous le courage de demeurer fidèles dans l’épreuve. Soutiens celles et ceux qui subissent des pressions ou des violences à cause de leur foi. Amen.'),
   '12-03': portrait(214, 'saint/214/Saint-Fran%C3%A7ois-Xavier', 'Saint François-Xavier', 'Jésuite et missionnaire (1506–1552)',
     'Compagnon d’Ignace de Loyola et l’un des premiers jésuites, François-Xavier part comme missionnaire en Asie. Il œuvre en Inde et au Japon. Il meurt sur l’île de Sancian, au large de la Chine, où il espérait poursuivre sa mission.',
     'Seigneur Jésus, par l’intercession de saint François-Xavier, apprends-nous à annoncer ton Évangile avec respect et audace. Soutiens les missionnaires et ouvre nos cœurs à ceux que nous rencontrons. Amen.'),

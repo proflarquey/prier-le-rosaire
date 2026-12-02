@@ -226,8 +226,11 @@ locate.addEventListener('click', () => {
   const number = startSearch('Recherche de ta position…');
   const policy = document.permissionsPolicy ?? document.featurePolicy;
   const embedded = window.top !== window.self;
-  if (!window.isSecureContext || !navigator.geolocation || policy?.allowsFeature('geolocation') === false) {
-    locationUnavailable('La localisation est indisponible dans cet affichage.', embedded);
+  const localFile = !/^https?:$/.test(location.protocol);
+  if (!window.isSecureContext || !navigator.geolocation || policy?.allowsFeature('geolocation') === false || localFile) {
+    locationUnavailable(localFile
+      ? 'La localisation ne marche pas quand l’appli est ouverte comme un fichier sur le téléphone : elle fonctionnera une fois l’appli en ligne.'
+      : 'La localisation est indisponible dans cet affichage.', embedded || localFile);
     return;
   }
   locate.disabled = true;

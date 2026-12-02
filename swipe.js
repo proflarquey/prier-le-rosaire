@@ -8,9 +8,10 @@ const DUREE_MAX = 600;  // un balayage, pas un glisser lent (ms)
 const BORD = 24;        // on laisse les bords libres pour le geste « retour » du téléphone
 
 // Zones où un balayage ne doit PAS changer d'onglet
+// (le chapelet n'en fait pas partie : un appui sur un grain reste un appui,
+// un vrai balayage horizontal change d'onglet)
 const ZONES_EXCLUES = [
   'input', 'textarea', 'select', 'dialog', '[contenteditable]',
-  '.rosary-figure',            // les grains du chapelet
   '.decade-jumps', '.series-jumps', '.library-filter', '.news-filters',
   '[data-no-swipe]'            // à ajouter sur tout élément à protéger
 ].join(',');
