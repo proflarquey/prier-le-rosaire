@@ -35,6 +35,38 @@ const portraits = new Map([
   ['208', './vitrail-bibiane.webp'],
   ['214', './vitrail-francois-xavier.webp'],
   ['227', './vitrail-nicolas.webp'],
+  ['230', './vitrail-ambroise.webp'],
+  ['235', './vitrail-immaculee.webp'],
+  ['253', './vitrail-lucie.webp'],
+  ['20', './vitrail-jean-de-la-croix.webp'],
+  ['315', './vitrail-etienne.webp'],
+  ['321', './vitrail-jean.webp'],
+  ['325', './vitrail-innocents.webp'],
+  ['349', './vitrail-marie-mere-de-dieu.webp'],
+  ['355', './vitrail-genevieve.webp'],
+  ['213', './vitrail-barbe.webp'],
+  ['446', './vitrail-antoine.webp'],
+  ['549', './vitrail-chandeleur.webp'],
+  ['833', './vitrail-joseph.webp'],
+  ['856', './vitrail-annonciation.webp'],
+  ['1024', './vitrail-georges.webp'],
+  ['1380', './vitrail-jean-baptiste.webp'],
+  ['1483', './vitrail-benoit.webp'],
+  ['1549', './vitrail-marie-madeleine.webp'],
+  ['1563', './vitrail-christophe.webp'],
+  ['1564', './vitrail-anne.webp'],
+  ['1621', './vitrail-cure-d-ars.webp'],
+  ['980', './vitrail-assomption.webp'],
+  ['1735', './vitrail-louis.webp'],
+  ['1949', './vitrail-therese-de-lisieux.webp'],
+  ['2022', './vitrail-therese-d-avila.webp'],
+  ['800', './vitrail-francois-d-assise.webp'],
+  ['169', './vitrail-toussaint.webp'],
+  ['13', './vitrail-martin.webp'],
+  ['18', './vitrail-cecile.webp'],
+  ['901', './vitrail-hugues.webp'],
+  ['808', './vitrail-mathilde.webp'],
+  ['9941', './vitrail-bakhita.webp'],
 ]);
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 
@@ -436,26 +468,54 @@ function drawMotif(canvas, motif) {
   }
 }
 
-function paintSaint(scene, figure) {
-  scene.querySelector('.cathedral-caption').hidden = !figure;
-  scene.querySelector('.cathedral-saint').textContent = figure?.name || 'Saint du jour';
+// Fêtes du calendrier français que Nominis ne donne pas comme saint principal du jour.
+// Le vitrail les montre ; quand le saint principal a aussi le sien, un toucher passe de l'un à l'autre.
+const dayFeasts = new Map([
+  ['05-24', { name: 'Sainte Sara', image: './vitrail-sara.webp' }],
+  ['11-03', { name: 'Saint Martin de Porres', image: './vitrail-martin-de-porres.webp' }],
+  ['09-29', { name: 'Saint Michel', image: './vitrail-michel.webp' }],
+  ['06-29', { name: 'Saints Pierre et Paul', image: './vitrail-pierre-et-paul.webp' }],
+  ['05-30', { name: 'Sainte Jeanne d’Arc', image: './vitrail-jeanne-d-arc.webp' }],
+  ['02-11', { name: 'Notre-Dame de Lourdes', image: './vitrail-lourdes.webp' }],
+  ['07-12', { name: 'Saint Olivier', image: './vitrail-olivier.webp' }],
+  ['07-25', { name: 'Saint Jacques', image: './vitrail-jacques.webp' }],
+]);
+
+function showGlass(scene, choice, figure) {
   const glass = scene.querySelector('.saint-window');
   const picture = glass.querySelector('img');
-  const id = figure?.id ?? figure?.url?.match(/\/saint\/(\d+)\//)?.[1];
-  const portrait = portraits.get(id);
-  // Les photos des notices Nominis sont coupées par la fenêtre étroite du vitrail :
-  // on n'y montre que les vitraux préparés, sinon l'emblème du saint.
-  const address = portrait;
-  drawMotif(glass.querySelector('canvas'), motifFor(figure));
+  scene.querySelector('.cathedral-saint').textContent = choice?.name || figure?.name || 'Saint du jour';
+  drawMotif(glass.querySelector('canvas'), motifFor(choice?.image ? { name: choice.name } : figure));
+  const address = choice?.image;
   if (address === picture.getAttribute('src')) return;
   glass.dataset.figure = 'motif';
   delete glass.dataset.imageType;
   if (address) {
-    glass.dataset.imageType = portrait ? 'vitrail' : 'notice';
+    glass.dataset.imageType = 'vitrail';
     picture.src = address;
   } else {
     picture.removeAttribute('src');
   }
+}
+
+function paintSaint(scene, figure, date) {
+  const glass = scene.querySelector('.saint-window');
+  const caption = scene.querySelector('.cathedral-caption');
+  const id = figure?.id ?? figure?.url?.match(/\/saint\/(\d+)\//)?.[1];
+  // Les photos des notices Nominis sont coupées par la fenêtre étroite du vitrail :
+  // on n'y montre que les vitraux préparés, sinon l'emblème du saint.
+  const choices = [];
+  if (portraits.has(id)) choices.push({ name: figure.name, image: portraits.get(id) });
+  const extra = date && dayFeasts.get(date.slice(5));
+  if (extra) choices.push(extra);
+  caption.hidden = !figure && !extra;
+  caption.textContent = choices.length > 1 ? 'Saints du jour' : 'Saint du jour';
+  glass.choices = choices;
+  glass.choice = 0;
+  glass.title = choices.length > 1 ? 'Touchez le vitrail pour voir l’autre saint du jour' : '';
+  glass.style.cursor = choices.length > 1 ? 'pointer' : '';
+  showGlass(scene, choices[0], figure);
+  glass.figure = figure;
 }
 
 export function initWindow() {
@@ -468,6 +528,11 @@ export function initWindow() {
   control.value = preference;
   picture.addEventListener('load', () => { glass.dataset.figure = 'photo'; });
   picture.addEventListener('error', () => { glass.dataset.figure = 'motif'; });
+  glass.addEventListener('click', () => {
+    if (!(glass.choices?.length > 1)) return;
+    glass.choice = (glass.choice + 1) % glass.choices.length;
+    showGlass(scene, glass.choices[glass.choice], glass.figure);
+  });
   control.addEventListener('change', () => {
     preference = control.value;
     try {
@@ -484,9 +549,9 @@ export function initWindow() {
     if (date === shownDate) return;
     shownDate = date;
     paintLiturgy(scene, date, () => shownDate === date);
-    paintSaint(scene, savedSaint(date));
+    paintSaint(scene, savedSaint(date), date);
     loadSaint(date).then(figure => {
-      if (shownDate === date) paintSaint(scene, figure);
+      if (shownDate === date) paintSaint(scene, figure, date);
     }).catch(() => {
       // Keep the locally available figure or the cathedral motif.
     });
