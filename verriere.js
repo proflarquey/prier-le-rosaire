@@ -235,10 +235,10 @@ function drawMotif(canvas, motif) {
     ctx.lineWidth = 6;
     ctx.strokeStyle = gold;
     ctx.beginPath();
-    ctx.moveTo(76, 158);
-    ctx.lineTo(76, 83);
-    ctx.bezierCurveTo(76, 53, 113, 63, 107, 86);
-    ctx.bezierCurveTo(104, 100, 85, 95, 92, 83);
+    ctx.moveTo(68, 156);
+    ctx.lineTo(68, 83);
+    ctx.bezierCurveTo(68, 53, 105, 63, 99, 86);
+    ctx.bezierCurveTo(96, 100, 77, 95, 84, 83);
     ctx.stroke();
   } else if (motif === 'lily') {
     ctx.beginPath();
