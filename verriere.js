@@ -34,6 +34,7 @@ const themeKey = 'rosaire:apparence';
 const portraits = new Map([
   ['208', './vitrail-bibiane.webp'],
   ['214', './vitrail-francois-xavier.webp'],
+  ['227', './vitrail-nicolas.webp'],
 ]);
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 
