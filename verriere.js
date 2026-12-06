@@ -442,7 +442,9 @@ function paintSaint(scene, figure) {
   const picture = glass.querySelector('img');
   const id = figure?.id ?? figure?.url?.match(/\/saint\/(\d+)\//)?.[1];
   const portrait = portraits.get(id);
-  const address = portrait || figure?.illustration;
+  // Les photos des notices Nominis sont coupées par la fenêtre étroite du vitrail :
+  // on n'y montre que les vitraux préparés, sinon l'emblème du saint.
+  const address = portrait;
   drawMotif(glass.querySelector('canvas'), motifFor(figure));
   if (address === picture.getAttribute('src')) return;
   glass.dataset.figure = 'motif';
